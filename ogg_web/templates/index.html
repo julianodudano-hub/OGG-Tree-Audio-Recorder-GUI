@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OGG Recorder Web</title><link rel="stylesheet" href="/static/style.css?v=4">
+</head>
+<body>
+<header><div><h1>🎙 OGG Recorder</h1><p>Webowy rejestrator dźwięków</p></div><div class="header-actions"><button id="phoneMode" class="secondary" type="button" aria-pressed="false">📱 Tryb telefonu</button><span id="serverBadge" class="badge">Łączenie z serwerem…</span></div></header>
+<main>
+  <section class="folderbar panel">
+    <div class="folderline"><div><label>Folder źródłowy na serwerze</label><div id="srcPath" class="path">Nie wybrano</div></div><button id="chooseSrc">Wybierz folder źródłowy</button></div>
+    <div class="folderline"><div><label>Folder docelowy na serwerze</label><div id="dstPath" class="path">Nie wybrano</div></div><button id="chooseDst">Wybierz folder docelowy</button></div>
+  </section>
+  <section id="progressPanel" class="panel progress-panel hidden"><div class="progress-head"><strong>Postęp nagrywania</strong><strong id="progressText">0 / 0 (0%)</strong></div><div class="progress-track"><div id="progressFill"></div></div></section>
+  <section class="workspace">
+    <aside class="panel file-panel">
+      <div class="search"><input id="search" placeholder="Szukaj plików…"><button id="clearSearch" class="secondary">✕</button></div>
+      <div class="list-head"><strong id="listTitle">Pliki OGG (0)</strong><div class="list-actions"><button id="toggleFiles" class="secondary" type="button" aria-expanded="true">Zwiń listę</button><button id="refresh" class="secondary">Odśwież</button></div></div>
+      <div id="fileList" class="file-list"><div class="empty">Wybierz foldery, aby wczytać pliki.</div></div>
+    </aside>
+    <section class="panel player-panel">
+      <div class="selected-head"><div><div class="muted" id="fileCounter">Plik 0 z 0</div><h2 id="fileName">Nie wybrano pliku</h2><div class="muted" id="fileInfo">Czas: –</div></div><span id="recordedBadge" class="badge muted-badge">Nieznany status</span></div>
+      <div class="wave-wrap"><canvas id="waveform"></canvas></div>
+      <div class="duration-row"><label for="duration">Czas nagrywania (s)</label><input id="duration" type="number" min="0.1" step="0.1" value="3.0"><button id="autoBtn" class="auto active">🔁 Auto</button><span id="durationInfo" class="muted">Auto: 3.0 s</span></div>
+      <div class="controls"><button id="playSource" class="green">▶ Odtwórz oryginał</button><button id="playRecorded" class="blue">▶ Moje nagranie</button><button id="stopPlayback" class="secondary">⏹ Stop</button><button id="recordBtn" class="red">🎙 NAGRAJ</button></div>
+      <div class="delete-row"><button id="deleteRecorded" class="delete" type="button" disabled>🗑 Usuń moje nagranie</button><span class="muted">Usuwa tylko nagranie, nigdy oryginał.</span></div>
+      <div class="record-progress"><div class="progress-track"><div id="recordFill"></div></div><span id="recordStatus" class="muted">Gotowy</span></div>
+      <div class="navigation"><button id="prev">◀ Poprzedni</button><button id="next">Następny ▶</button></div>
+      <audio id="audioPlayer" hidden controls></audio>
+      <div id="status" class="status">Wybierz folder źródłowy i docelowy.</div>
+    </section>
+  </section>
+</main>
+<div id="folderModal" class="modal hidden"><div class="modal-card"><div class="modal-title"><h2 id="modalTitle">Wybierz folder</h2><button id="closeModal" class="secondary">✕</button></div><div id="breadcrumbs" class="breadcrumbs"></div><div id="folderList" class="folder-list"></div><div class="modal-footer"><span id="currentFolder">/</span><button id="selectFolder" class="green">Wybierz ten folder</button></div></div></div>
+<script src="/static/app.js?v=4"></script>
+</body></html>
