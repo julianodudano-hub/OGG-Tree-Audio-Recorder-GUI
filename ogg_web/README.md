@@ -1,47 +1,58 @@
 # OGG Recorder Web
 
-Webowy rejestrator: serwer przechowuje pliki źródłowe i wynikowe, a przeglądarka klienta nagrywa dźwięk z mikrofonu i wysyła go na serwer.
+A web-based audio recorder where the server stores the original and recorded audio files, while the client's browser captures audio from its microphone and uploads it to the server.
 
-## Wymagania serwera
+## Server Requirements
 
 - Python 3.10+
-- FFmpeg (zalecany i wymagany do konwersji nagrań z Chrome/Chromium do OGG)
+- FFmpeg (recommended and required for converting recordings from Chrome/Chromium to OGG)
 
-Na Kubuntu/Ubuntu:
+On Kubuntu/Ubuntu:
 
 ```bash
 sudo apt update
 sudo apt install ffmpeg
 ```
 
-## Instalacja i uruchomienie
+## Installation & Setup
 
 ```bash
 cd ogg_web
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python server.py --root /home/TWOJ_UZYTKOWNIK/Muzyka --host 0.0.0.0 --port 8000
+python server.py --root /home/YOUR_USERNAME/Music --host 0.0.0.0 --port 8000
 ```
 
-Otwórz na komputerze serwera: `http://127.0.0.1:8000`.
-Na innym urządzeniu w tej samej sieci otwórz: `http://IP_SERWERA:8000`.
+Open the application on the server computer:
 
-`--root` wyznacza katalog nadrzędny widoczny w selektorze folderów. Dla bezpieczeństwa aplikacja nie pozwala przeglądać plików poza tym katalogiem.
+`http://127.0.0.1:8000`
 
-## Jak działa nagrywanie
+To access it from another device on the same local network, open:
 
-- Pliki źródłowe `.ogg` są wybierane z folderu na serwerze.
-- Folder docelowy również jest wybierany na serwerze.
-- Mikrofon jest pobierany przez przeglądarkę klienta (wymaga zgody użytkownika).
-- Klient wysyła nagranie do serwera; serwer konwertuje je do OGG/Vorbis przez FFmpeg.
-- Podfoldery i nazwy plików są zachowane.
-- Zielony status jest wyliczany na podstawie istnienia niepustego pliku docelowego.
+`http://SERVER_IP:8000`
 
-## Ważne: dostęp do mikrofonu
+The `--root` argument defines the parent directory accessible through the folder selector. For security reasons, the application does not allow browsing files outside this directory.
 
-Przeglądarki wymagają bezpiecznego kontekstu dla mikrofonu. `localhost` działa lokalnie. Przy dostępie z innego urządzenia przez LAN użyj HTTPS (np. reverse proxy z certyfikatem) albo skonfiguruj zaufany certyfikat. Samo `http://IP_SERWERA:8000` może nie udostępnić mikrofonu w przeglądarce.
+## How Recording Works
 
-## Bezpieczeństwo
+- Original `.ogg` files are selected from a directory stored on the server.
+- The destination directory is also selected on the server.
+- Audio is captured through the client's browser using its microphone (with the user's permission).
+- The client uploads the recording to the server, where it is converted to OGG/Vorbis using FFmpeg.
+- Original filenames and subdirectory structures are preserved.
+- The green recording status is determined by checking whether a non-empty destination file exists.
 
-Nie wystawiaj serwera bezpośrednio do Internetu. Domyślnie aplikacja nie ma logowania ani HTTPS; używaj jej w zaufanej sieci lokalnej lub dodaj reverse proxy z uwierzytelnianiem i TLS.
+## Important: Microphone Access
+
+Browsers require a secure context to access the microphone.
+
+- `localhost` works for local access.
+- When accessing the application from another device over a LAN, HTTPS is required (for example, through a reverse proxy with a certificate), or a trusted certificate must be configured.
+- A plain `http://SERVER_IP:8000` connection may not provide microphone access in the browser.
+
+## Security
+
+Do not expose the server directly to the public Internet.
+
+By default, the application does not include authentication or HTTPS. Use it only within a trusted local network, or configure a reverse proxy with authentication and TLS encryption for more secure access.
